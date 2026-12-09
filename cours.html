@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta name="description" content="Découvrez les six cours d’escalade de Dévers, pour les enfants, les adolescents, les adultes et les familles.">
     <title>Les cours — Dévers</title>
   </head>
@@ -139,30 +140,5 @@
       </nav>
       <p>© 2027 Dévers — association loi 1901</p>
     </footer>
-
-    <script>
-      const formulaireFiltres = document.querySelector("#filtres-cours");
-      const cours = Array.from(document.querySelectorAll("#liste-cours article"));
-      const compteurCours = document.querySelector("#compteur-cours");
-
-      formulaireFiltres.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        const publicChoisi = formulaireFiltres.elements.public.value;
-        const niveauChoisi = formulaireFiltres.elements.niveau.value;
-        let nombreAffiche = 0;
-
-        cours.forEach((carte) => {
-          const correspondAuPublic = publicChoisi === "tous" || carte.dataset.public.split(" ").includes(publicChoisi);
-          const correspondAuNiveau = niveauChoisi === "tous" || carte.dataset.niveau === niveauChoisi;
-          const visible = correspondAuPublic && correspondAuNiveau;
-
-          carte.parentElement.hidden = !visible;
-          if (visible) nombreAffiche += 1;
-        });
-
-        compteurCours.textContent = `${nombreAffiche} cours cette saison`;
-      });
-    </script>
   </body>
 </html>
