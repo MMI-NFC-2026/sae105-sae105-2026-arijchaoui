@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="medias/assets/icones/logo-triangle.svg">
+    <link rel="stylesheet" href="css/styles.css">
     <meta name="description" content="Mentions légales et crédits du site de Dévers, salle d’escalade associative à Grand-Charmont.">
     <title>Mentions légales — Dévers</title>
   </head>
@@ -11,17 +12,28 @@
     <a href="#contenu">Aller au contenu</a>
     <header>
       <a href="index.html" aria-label="Dévers, accueil">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 20 7-14 4 8 2-4 5 10H3Z"></path><path d="M7 20h10"></path></svg>
+        <img src="medias/assets/icones/logo-triangle.svg" alt="" width="24" height="24">
         Dévers
       </a>
-      <nav aria-label="Navigation principale">
-        <ul>
-          <li><a href="cours.html">Les cours</a></li>
-          <li><a href="l-association.html">L’association</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="mentions-legales.html" aria-current="page">Mentions légales</a></li>
-        </ul>
-      </nav>
+      <details class="site-menu">
+        <summary aria-label="Menu de navigation">
+          <img src="medias/assets/icones/menu.svg" alt="">
+        </summary>
+        <nav aria-label="Navigation principale">
+          <div class="menu-top">
+            <a class="menu-brand" href="index.html" aria-label="Dévers, accueil">
+              <img src="medias/assets/icones/logo-triangle.svg" alt="">
+              <span>Dévers</span>
+            </a>
+          </div>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="cours.html">Les cours</a></li>
+            <li><a href="l-association.html">L’association</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </details>
     </header>
 
     <main id="contenu">
@@ -70,7 +82,7 @@
 
     <footer>
       <a href="index.html" aria-label="Dévers, accueil">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 20 7-14 4 8 2-4 5 10H3Z"></path><path d="M7 20h10"></path></svg>
+        <img src="medias/assets/icones/logo-triangle.svg" alt="" width="24" height="24">
         Dévers
       </a>
       <p>Salle d’escalade associative</p>

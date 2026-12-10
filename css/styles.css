@@ -1,0 +1,965 @@
+@import url("https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;700&family=Public+Sans:wght@400;700&display=swap");
+
+:root {
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --surface-page: #F5F5F5;
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #EEF1F5;
+  --surface-highlight: #EAF2FF;
+  --accent: #0E7490;
+  --button-primary: #3730A3;
+  --border: #D5DBE3;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-20: 20px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --radius-4: 4px;
+  --shadow-card: 0 4px 16px rgb(15 23 42 / 7%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: "Public Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--button-primary);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#contenu h1,
+#contenu h2,
+#contenu h3 {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--text-primary);
+  font-family: "Chivo Mono", "Courier New", monospace;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p + p {
+  margin-top: var(--space-12);
+}
+
+body > header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-20);
+  padding: var(--space-12) max(16px, calc((100% - 1120px) / 2));
+  background: var(--surface-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+body > header > a:first-child,
+body > footer > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: inherit;
+  font-family: "Chivo Mono", "Courier New", monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body > header > a:first-child img,
+body > footer > a:first-child img {
+  width: 28px;
+  height: 28px;
+}
+
+.site-menu {
+  position: relative;
+}
+
+.site-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-menu > summary img {
+  width: 28px;
+  height: 28px;
+}
+
+.site-menu[open] > summary {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 11;
+  color: #FFFFFF;
+}
+
+.site-menu[open] > summary img {
+  display: none;
+}
+
+.site-menu[open] > summary::after {
+  content: "×";
+  color: #FFFFFF;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.site-menu > nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  display: none;
+  width: 40vw;
+  min-width: 320px;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 24px;
+  overflow-y: auto;
+  background: #030D2C;
+  box-shadow: var(--shadow-card);
+}
+
+.site-menu[open] > nav {
+  display: block;
+}
+
+.site-menu .menu-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.site-menu .menu-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 1.5rem;
+}
+
+.site-menu .menu-brand img {
+  width: 28px;
+  height: 28px;
+  filter: brightness(0) invert(1);
+}
+
+.site-menu ul,
+body > footer nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  list-style: none;
+}
+
+.site-menu ul {
+  gap: 0;
+  padding: 0;
+}
+
+.site-menu li {
+  margin-bottom: 24px;
+}
+
+.site-menu a {
+  display: block;
+  padding: var(--space-8);
+  border-radius: var(--radius-4);
+  color: #FFFFFF;
+  font-family: "Chivo Mono", "Courier New", monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-menu a:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+#contenu {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: var(--space-32) 0 var(--space-48);
+}
+
+#contenu > nav[aria-label="Fil d’Ariane"] {
+  margin-bottom: var(--space-32);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+#contenu > nav[aria-label="Fil d’Ariane"] ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  list-style: none;
+}
+
+#contenu > nav[aria-label="Fil d’Ariane"] li + li::before {
+  content: "/";
+  margin-right: var(--space-8);
+  color: var(--text-secondary);
+}
+
+#contenu > section,
+#contenu > article > section {
+  margin-top: var(--space-48);
+}
+
+#contenu > section > h1,
+#contenu > section > h2,
+#contenu > article > header h1,
+#contenu > article > section > h2 {
+  margin-bottom: var(--space-12);
+}
+
+#contenu > section > h2 + p {
+  margin-bottom: var(--space-20);
+}
+
+#contenu > article > header {
+  max-width: 760px;
+  margin-bottom: var(--space-32);
+}
+
+#contenu > article > header > p:first-child,
+#contenu > section[aria-labelledby="titre-accueil"] > p:first-child {
+  margin-bottom: var(--space-8);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#contenu > section[aria-labelledby="titre-accueil"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "eyebrow"
+    "title"
+    "description"
+    "button"
+    "image";
+  align-content: center;
+  align-items: center;
+  gap: var(--space-12) var(--space-32);
+  min-height: 0;
+  padding: clamp(24px, 5vw, 56px);
+  overflow: hidden;
+  background-color: var(--surface-primary);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgb(14 116 144 / 9%) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgb(14 116 144 / 9%) 23px 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4);
+}
+
+#contenu > section[aria-labelledby="titre-accueil"] > p:first-child {
+  grid-area: eyebrow;
+  margin: 0;
+}
+
+#contenu > section[aria-labelledby="titre-accueil"] > h1 {
+  grid-area: title;
+  margin: 0;
+}
+
+#contenu > section[aria-labelledby="titre-accueil"] > p:nth-of-type(2) {
+  grid-area: description;
+  max-width: 58ch;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+#contenu > section[aria-labelledby="titre-accueil"] > a {
+  grid-area: button;
+  justify-self: start;
+}
+
+#contenu > section[aria-labelledby="titre-accueil"] > img {
+  grid-area: image;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-4);
+}
+
+#contenu > section > a,
+#contenu > article section[aria-labelledby="titre-infos"] > p > a,
+form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: var(--space-8) var(--space-20);
+  background: var(--button-primary);
+  border: 1px solid var(--button-primary);
+  border-radius: var(--radius-4);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#contenu > section > a:hover,
+#contenu > article section[aria-labelledby="titre-infos"] > p > a:hover,
+form button:hover {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: #FFFFFF;
+}
+
+#contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours),
+#liste-cours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-20);
+  margin-top: var(--space-20);
+  list-style: none;
+}
+
+#contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours) > li > a {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+#contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours) > li > a:hover,
+#liste-cours article:hover,
+#contenu > section[aria-labelledby="titre-autre-cours"] > article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+}
+
+#contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours) img,
+#liste-cours article > img,
+#contenu > section[aria-labelledby="titre-autre-cours"] > article > img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+#contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours) > li > a > p,
+#liste-cours article > p:first-of-type,
+#contenu > section[aria-labelledby="titre-autre-cours"] > article > p:first-of-type {
+  display: table;
+  margin: var(--space-12) var(--space-12) 0;
+  padding: var(--space-4) var(--space-8);
+  background: var(--surface-highlight);
+  border-radius: var(--radius-4);
+  color: var(--button-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours) h3,
+#liste-cours article h2,
+#contenu > section[aria-labelledby="titre-autre-cours"] > article h3 {
+  margin: var(--space-8) var(--space-12);
+  font-size: 1.1rem;
+}
+
+#contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours) > li > a > p:not(:first-of-type),
+#liste-cours article > p:not(:first-of-type),
+#contenu > section[aria-labelledby="titre-autre-cours"] > article > p:not(:first-of-type) {
+  margin: var(--space-4) var(--space-12) var(--space-8);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+#contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours) > li > a > p:not(:first-of-type),
+#liste-cours article > p:not(:first-of-type) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  background: var(--surface-primary);
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours) svg,
+#liste-cours article > p:not(:first-of-type) svg {
+  display: inline-block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-right: 0;
+  margin-top: 2px;
+  color: var(--text-secondary);
+}
+
+#contenu > section[aria-labelledby="titre-cours"] > a {
+  margin-top: var(--space-20);
+}
+
+#filtres-cours {
+  margin-top: var(--space-20);
+  padding: var(--space-20);
+  background: var(--surface-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4);
+}
+
+#filtres-cours fieldset {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  border: 0;
+}
+
+#filtres-cours legend {
+  margin-bottom: var(--space-12);
+  font-family: "Chivo Mono", "Courier New", monospace;
+  font-weight: 700;
+}
+
+#filtres-cours label {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+}
+
+#filtres-cours select,
+form input:not([type="checkbox"]),
+form select,
+form textarea {
+  min-height: 44px;
+  padding: var(--space-8) var(--space-12);
+  background: var(--surface-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+#compteur-cours {
+  margin-top: var(--space-20);
+  color: var(--text-secondary);
+}
+
+#liste-cours article,
+#contenu > section[aria-labelledby="titre-autre-cours"] > article {
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4);
+  box-shadow: var(--shadow-card);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+#liste-cours article h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#liste-cours article h2 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+#contenu > section[aria-labelledby="titre-premiere-seance"] > ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-20);
+  list-style: none;
+  counter-reset: etape;
+}
+
+#contenu > section[aria-labelledby="titre-premiere-seance"] li {
+  position: relative;
+  padding: var(--space-20);
+  background: var(--surface-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4);
+  counter-increment: etape;
+}
+
+#contenu > section[aria-labelledby="titre-premiere-seance"] li::before {
+  content: "0" counter(etape);
+  display: block;
+  margin-bottom: var(--space-12);
+  color: var(--button-primary);
+  font-family: "Chivo Mono", "Courier New", monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+#contenu > section[aria-labelledby="titre-premiere-seance"] li h3 {
+  margin-bottom: var(--space-8);
+  background: none;
+  color: var(--text-primary);
+  -webkit-text-fill-color: var(--text-primary);
+}
+
+#contenu > section[aria-label="Témoignage"] blockquote,
+#contenu > article > figure blockquote {
+  padding: clamp(24px, 5vw, 48px);
+  background: var(--text-primary);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius-4);
+  color: #FFFFFF;
+}
+
+#contenu > section[aria-label="Témoignage"] blockquote p,
+#contenu > article > figure blockquote p {
+  font-family: "Chivo Mono", "Courier New", monospace;
+  font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+}
+
+#contenu > section[aria-label="Témoignage"] blockquote footer {
+  margin-top: var(--space-20);
+  color: #CBD5E1;
+}
+
+#contenu > section[aria-labelledby="titre-adherer"] {
+  padding: clamp(24px, 5vw, 48px);
+  background: var(--surface-primary);
+  border-radius: var(--radius-4);
+  color: var(--text-primary);
+}
+
+#contenu > section[aria-labelledby="titre-adherer"] h2 {
+  color: var(--text-primary);
+  -webkit-text-fill-color: var(--text-primary);
+}
+
+#contenu > section[aria-labelledby="titre-adherer"] > p {
+  max-width: 68ch;
+  margin-bottom: var(--space-20);
+  color: var(--text-secondary);
+}
+
+#contenu > section[aria-labelledby="titre-adherer"] > a {
+  background: var(--button-primary);
+  border-color: var(--button-primary);
+  color: #FFFFFF;
+}
+
+#contenu > section[aria-labelledby="titre-adherer"] > a:hover {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+#contenu > article > figure {
+  margin-bottom: var(--space-32);
+}
+
+#contenu > article > figure > img {
+  width: min(100%, 720px);
+  border-radius: var(--radius-4);
+}
+
+figcaption {
+  margin-top: var(--space-8);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+#contenu > article > section[aria-labelledby="titre-infos"] {
+  padding: var(--space-20);
+  background: var(--surface-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4);
+}
+
+#contenu > article > section[aria-labelledby="titre-infos"] dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.35fr) minmax(0, 1fr);
+  margin: var(--space-20) 0;
+}
+
+#contenu > article > section[aria-labelledby="titre-infos"] dt,
+#contenu > article > section[aria-labelledby="titre-infos"] dd {
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#contenu > article > section[aria-labelledby="titre-infos"] dt {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+#contenu > article > section[aria-labelledby="titre-infos"] dd {
+  margin: 0;
+}
+
+#contenu > article > section[aria-labelledby="titre-apprentissages"] ul,
+#contenu > article > section[aria-labelledby="titre-equipe"] ul,
+#contenu > article > section[aria-labelledby="titre-partenaires"] ul {
+  padding-left: 1.3em;
+}
+
+#contenu > article > section[aria-labelledby="titre-galerie"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-12);
+}
+
+#contenu > article > section[aria-labelledby="titre-galerie"] > h2 {
+  grid-column: 1 / -1;
+}
+
+#contenu > article > section[aria-labelledby="titre-galerie"] figure {
+  min-width: 0;
+}
+
+#contenu > article > section[aria-labelledby="titre-galerie"] img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-4);
+}
+
+#contenu > section[aria-labelledby="titre-autre-cours"] > article {
+  max-width: 360px;
+}
+
+#contenu > section[aria-labelledby="titre-autre-cours"] > article h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#contenu > section[aria-labelledby="titre-autre-cours"] > article h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+form {
+  margin-top: var(--space-20);
+}
+
+form > p {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+}
+
+form label {
+  font-weight: 700;
+}
+
+form small {
+  color: var(--text-secondary);
+}
+
+form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: var(--space-8);
+  accent-color: var(--button-primary);
+  vertical-align: middle;
+}
+
+form p:has(input[type="checkbox"]) {
+  display: block;
+}
+
+form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+#contenu > section[aria-labelledby="titre-contact"] form {
+  max-width: 680px;
+  padding: var(--space-20);
+  background: var(--surface-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4);
+  color: var(--text-primary);
+}
+
+#contenu > section[aria-labelledby="titre-contact"] form label,
+#contenu > section[aria-labelledby="titre-contact"] form p,
+#contenu > section[aria-labelledby="titre-contact"] form small {
+  color: var(--text-secondary);
+}
+
+#contenu > section[aria-labelledby="titre-trouver"] {
+  padding: var(--space-20);
+  background: var(--surface-highlight);
+  border-radius: var(--radius-4);
+}
+
+#contenu > section[aria-labelledby="titre-trouver"] > * + * {
+  margin-top: var(--space-8);
+}
+
+#contenu > section[aria-labelledby^="titre-"]:not([aria-labelledby="titre-accueil"]):not([aria-labelledby="titre-cours"]):not([aria-labelledby="titre-premiere-seance"]):not([aria-labelledby="titre-adherer"]):not([aria-labelledby="titre-trouver"]):not([aria-labelledby="titre-autre-cours"]) > h2 {
+  margin-bottom: var(--space-12);
+}
+
+#contenu > section[aria-labelledby="titre-editeur"],
+#contenu > section[aria-labelledby="titre-hebergement"],
+#contenu > section[aria-labelledby="titre-donnees"],
+#contenu > section[aria-labelledby="titre-credits"] {
+  padding: var(--space-20);
+  background: var(--surface-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4);
+}
+
+body > footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12) var(--space-32);
+  padding: var(--space-32) max(16px, calc((100% - 1120px) / 2));
+  background: var(--text-primary);
+  color: #FFFFFF;
+}
+
+body > footer > a:first-child {
+  align-self: start;
+  color: #FFFFFF;
+}
+
+body > footer > p,
+body > footer > address {
+  margin: 0;
+  color: #CBD5E1;
+}
+
+body > footer > p svg {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: var(--space-4);
+  vertical-align: -4px;
+}
+
+body > footer a:not(:first-child) {
+  color: #FFFFFF;
+}
+
+body > footer nav,
+body > footer > p:last-child {
+  grid-column: 1 / -1;
+}
+
+body > footer nav {
+  padding-top: var(--space-20);
+  border-top: 1px solid rgb(255 255 255 / 18%);
+}
+
+body > footer nav ul {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-20);
+}
+
+body > footer nav a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+body > footer nav a:hover {
+  text-decoration: underline;
+}
+
+body > footer > p:last-child {
+  padding-top: var(--space-12);
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  font-size: 0.85rem;
+}
+
+body > a[href="#contenu"] {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 5;
+  padding: var(--space-8) var(--space-12);
+  transform: translateY(-150%);
+  background: var(--surface-primary);
+}
+
+body > a[href="#contenu"]:focus {
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  #contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours),
+  #liste-cours {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #contenu > section[aria-labelledby="titre-premiere-seance"] > ol {
+    grid-template-columns: 1fr;
+  }
+
+  body > footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body > footer nav,
+  body > footer > p:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  #contenu {
+    width: calc(100% - 24px);
+    padding-top: var(--space-20);
+  }
+
+  #contenu > section[aria-labelledby="titre-accueil"] {
+    padding: var(--space-20);
+  }
+
+  #contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours),
+  #liste-cours {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #contenu > article > section[aria-labelledby="titre-infos"] dl {
+    grid-template-columns: minmax(76px, 0.35fr) minmax(0, 1fr);
+  }
+
+  #contenu > article > section[aria-labelledby="titre-galerie"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #contenu > article > section[aria-labelledby="titre-galerie"] > h2 {
+    grid-column: auto;
+  }
+
+  #filtres-cours fieldset {
+    display: grid;
+    align-items: stretch;
+  }
+
+  #filtres-cours select,
+  #filtres-cours button {
+    width: 100%;
+  }
+
+  form input:not([type="checkbox"]),
+  form select,
+  form textarea {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body > footer {
+    padding: var(--space-20);
+  }
+
+  body > footer nav ul {
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#contenu h1,
+#contenu h2,
+#contenu h3 {
+  background: repeating-linear-gradient(50deg, var(--button-primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#contenu > section[aria-labelledby="titre-association"] ~ section h2,
+#contenu > h1 ~ section h2 {
+  background: none;
+  -webkit-text-fill-color: var(--text-primary);
+}
+
+#contenu h2 {
+  background: none;
+  color: var(--text-primary);
+  -webkit-text-fill-color: var(--text-primary);
+}
+#contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours) h3 {
+  background: none;
+  color: var(--text-primary);
+  -webkit-text-fill-color: var(--text-primary);
+}

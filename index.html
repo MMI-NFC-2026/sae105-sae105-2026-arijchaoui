@@ -3,36 +3,48 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="medias/assets/icones/logo-triangle.svg">
     <meta name="description" content="Découvrez Dévers, salle d'escalade associative à Grand-Charmont. Cours pour tous les âges et séances d'essai offertes.">
+    <link rel="stylesheet" href="css/styles.css">
     <title>Dévers — Salle d’escalade associative</title>
   </head>
   <body>
     <a href="#contenu">Aller au contenu</a>
     <header>
       <a href="index.html" aria-label="Dévers, accueil">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 20 7-14 4 8 2-4 5 10H3Z"></path><path d="M7 20h10"></path></svg>
+        <img src="medias/assets/icones/logo-triangle.svg" alt="" width="24" height="24">
         Dévers
       </a>
-      <nav aria-label="Navigation principale">
-        <ul>
-          <li><a href="cours.html">Les cours</a></li>
-          <li><a href="l-association.html">L’association</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="mentions-legales.html">Mentions légales</a></li>
-        </ul>
-      </nav>
+      <details class="site-menu">
+        <summary aria-label="Menu de navigation">
+          <img src="medias/assets/icones/menu.svg" alt="">
+        </summary>
+        <nav aria-label="Navigation principale">
+          <div class="menu-top">
+            <a class="menu-brand" href="index.html" aria-label="Dévers, accueil">
+              <img src="medias/assets/icones/logo-triangle.svg" alt="">
+              <span>Dévers</span>
+            </a>
+          </div>
+          <ul>
+            <li><a href="index.html" aria-current="page">Accueil</a></li>
+            <li><a href="cours.html">Les cours</a></li>
+            <li><a href="l-association.html">L’association</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </details>
     </header>
 
     <main id="contenu">
       <section aria-labelledby="titre-accueil">
-        <img src="medias/assets/img/accroche.avif" alt="Une grimpeuse de dos sur un mur de bloc coloré">
         <p>Escalade associative</p>
         <h1 id="titre-accueil">Des prises, des copains, et le sol jamais très loin.</h1>
         <p>Une salle de bloc de 600 m² gérée par ses grimpeurs : 250 blocs renouvelés chaque mois, des cours pour tous les âges et un tarif qui ne vous fera pas tomber.</p>
         <a href="cours.html">Voir les cours
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
         </a>
+        <img src="medias/assets/img/accroche.avif" alt="Une grimpeuse de dos sur un mur de bloc coloré">
       </section>
 
       <section aria-labelledby="titre-cours">
@@ -96,7 +108,7 @@
 
     <footer>
       <a href="index.html" aria-label="Dévers, accueil">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 20 7-14 4 8 2-4 5 10H3Z"></path><path d="M7 20h10"></path></svg>
+        <img src="medias/assets/icones/logo-triangle.svg" alt="" width="24" height="24">
         Dévers
       </a>
       <p>Salle d’escalade associative</p>
