@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/svg+xml" href="medias/assets/icones/logo-triangle.svg">
     <link rel="stylesheet" href="css/styles.css">
+    <script src="src/js/lightbox.js" defer></script>
     <meta name="description" content="Découvrez l’histoire, l’équipe et les partenaires de Dévers, salle d’escalade associative à Grand-Charmont.">
     <title>L’association — Dévers</title>
   </head>
@@ -44,14 +45,20 @@
         </ol>
       </nav>
 
-      <section aria-labelledby="titre-association">
+      <section aria-labelledby="titre-association" class="fond-quadrille">
         <h1 id="titre-association">L’association</h1>
         <p>Dévers est une association de grimpeurs créée en 2015 : 450 adhérents, une salle de bloc ouverte sept jours sur sept, et des bénévoles qui ouvrent eux-mêmes les blocs.</p>
       </section>
 
       <section aria-labelledby="titre-video">
         <h2 id="titre-video">Une séance de bloc</h2>
-        <p>Vidéo de 1 min 10, sous-titrée. La vidéo est à ajouter depuis <a href="https://www.pexels.com/search/videos/bouldering%20gym%20climbing/">Pexels</a>.</p>
+        <figure>
+          <video controls preload="metadata" playsinline aria-labelledby="titre-video">
+            <source src="css/medias/5916392-uhd_3840_2160_25fps(1).mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo.
+          </video>
+          <figcaption>Une séance d’escalade de bloc.</figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="titre-histoire">
