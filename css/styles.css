@@ -483,7 +483,8 @@ form button:hover {
 #contenu > section[aria-labelledby="titre-cours"] > ul:not(#liste-cours) > li > a > p,
 #liste-cours article > p:first-of-type,
 #contenu > section[aria-labelledby="titre-autre-cours"] > article > p:first-of-type,
-#contenu > article > header > p:first-of-type {
+#contenu > article > header > p:first-of-type,
+#contenu > section[aria-labelledby="titre-accueil"] > p:first-child {
   display: table;
   margin: var(--space-12) var(--space-12) 0;
   padding: var(--space-4) var(--space-8);
@@ -494,6 +495,11 @@ form button:hover {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+#contenu > section[aria-labelledby="titre-accueil"] > p:first-child {
+  margin: 0;
+  justify-self: start;
 }
 
 #contenu > article > header > p:first-of-type {

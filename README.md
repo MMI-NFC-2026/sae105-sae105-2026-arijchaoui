@@ -12,7 +12,7 @@
 
 - **Nom** : Arij CHAOUI
 - **Groupe** : Gr C1
-- **URL du site** :
+- **URL du site** : Dévers
 - **URL Figma** : https://www.figma.com/design/Z8b8kGABYjvSzyXjuJP30a
 
 Les quatre champs sont obligatoires. Complète l’adresse de ton site dès ta première mise en ligne.
